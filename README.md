@@ -1,82 +1,110 @@
-# NyayaFlow
+# NyayaFlow ⚖️
 
-NyayaFlow is a judicial compliance intelligence platform built as a minimal working prototype (MVP). It streamlines the processing of court judgments by extracting key information using AI, generating structured action plans, and allowing for human verification and tracking.
+NyayaFlow is an AI-powered Judicial Compliance Intelligence platform designed as a minimal working prototype (MVP) to help parse court judgments, extract critical legal information, and generate structured compliance action plans.
+
+Built with simplicity and explainability in mind, this tool empowers legal professionals, administrators, and decision-makers to transform dense legal PDFs into actionable insights using generative AI.
 
 ## 🚀 Features
 
-- **PDF Upload:** Accepts court judgment PDFs for processing.
-- **AI Extraction:** Utilizes Google's Gemini API to automatically extract key case details, parties involved, dates, and directives from the legal documents.
-- **Action Plan Generation:** Generates a structured compliance path and action plan based on the court's directives.
-- **Human-in-the-loop Verification:** Provides an interface for human reviewers to verify, approve, edit, or reject AI-extracted data and action items to ensure accuracy.
-- **Dashboard:** Displays verified data in an easy-to-use dashboard, including actionable items, deadlines, and responsible departments.
-- **Explainability:** Links extracted data points to specific evidence snippets within the original document.
+- **Automated PDF Parsing:** Upload court judgments in PDF format and seamlessly extract text.
+- **AI-Powered Extraction:** Leverages Google's Gemini API to accurately extract:
+  - Case Details
+  - Parties Involved
+  - Key Dates
+  - Judicial Directives
+- **Structured Action Plans:** Generates clear, task-oriented action plans complete with responsible departments, deadlines, and priorities.
+- **Explainability:** Links generated tasks back to specific evidence snippets within the judgment.
+- **Human-in-the-Loop Verification:** Provides an interface to review, edit, approve, or reject AI-generated insights to ensure high accuracy.
+- **Compliance Dashboard:** Displays verified data in a clear, easy-to-read dashboard for tracking.
 
-## 🛠️ Technology Stack
+## 🛠 Tech Stack
 
-- **Backend:** FastAPI (Python)
-- **Frontend:** React / Vite
-- **AI/LLM:** Google Gemini API
-- **Database:** SQLite
-- **PDF Processing:** pdfplumber
+NyayaFlow is built using modern, open-source technologies, keeping the architecture straightforward for rapid iteration and deployment.
 
-## 🏃‍♂️ Getting Started
+**Backend:**
+- Python 3.12+
+- FastAPI (High-performance web framework)
+- SQLite (Lightweight, simple storage)
+- `pdfplumber` (Reliable PDF parsing)
+- Google Gemini API (LLM for text extraction and structuring)
+
+**Frontend:**
+- React (Dynamic, component-based user interface)
+- Vite (Fast development environment)
+- Tailwind CSS (Utility-first styling)
+
+## 📁 Project Structure
+
+```text
+nyayaflow/
+├── backend/          # FastAPI server, SQLite DB, and AI extraction logic
+├── frontend/         # React application and UI components
+├── PROJECT_CONTEXT.md# Core documentation outlining project goals and constraints
+└── README.md         # This file
+```
+
+## 🏁 Getting Started
 
 ### Prerequisites
 
-- Python 3.9+
-- Node.js & npm
-- Google Gemini API Key
+- Python 3.12 or higher
+- Node.js 18 or higher
+- A Google Gemini API Key
 
-### Backend Setup
+### Installation & Setup
 
-1. Navigate to the `backend` directory:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/MVARUNREDDY8203/nyayaflow.git
+   cd nyayaflow
+   ```
+
+2. **Backend Setup:**
    ```bash
    cd backend
-   ```
-2. Create a virtual environment and activate it:
-   ```bash
    python -m venv venv
-   source venv/Scripts/activate  # Windows
-   # or
-   source venv/bin/activate      # Linux/Mac
-   ```
-3. Install dependencies:
-   ```bash
+   # Activate virtual environment
+   # Windows:
+   venv\Scripts\activate
+   # Linux/Mac:
+   # source venv/bin/activate
+   
    pip install -r requirements.txt
-   ```
-4. Set your environment variables (e.g., in a `.env` file):
-   ```env
-   GEMINI_API_KEY=your_api_key_here
-   ```
-5. Run the FastAPI development server:
-   ```bash
+   
+   # Create a .env file and add your Gemini API key
+   echo "GEMINI_API_KEY=your_api_key_here" > .env
+   
+   # Run the development server
    uvicorn main:app --reload
    ```
 
-### Frontend Setup
-
-1. Navigate to the `frontend` directory:
+3. **Frontend Setup:**
+   Open a new terminal window/tab:
    ```bash
    cd frontend
-   ```
-2. Install dependencies:
-   ```bash
    npm install
-   ```
-3. Run the development server:
-   ```bash
    npm run dev
    ```
 
-## 📜 Core Workflow
+4. **Access the application:**
+   Open your browser and navigate to the local URL provided by Vite (usually `http://localhost:5173`).
 
-1.  **Upload:** User uploads a PDF judgment.
-2.  **Extract:** System extracts text and sends it to the Gemini LLM.
-3.  **Process:** LLM returns a structured JSON containing case details, directives, and a suggested action plan.
-4.  **Review:** Data is presented in the UI for human review and editing.
-5.  **Save:** Approved results are saved to the SQLite database.
-6.  **Track:** Verified actionable items are displayed on the operational dashboard.
+## 🧠 LLM Integration Details
+
+The Gemini model is strictly prompted to return structured JSON. The required output schema includes:
+- `case_details` (String)
+- `parties` (Array of Strings)
+- `date` (String)
+- `directives` (Array of Strings)
+- `actions` (Array of Objects containing action, department, deadline, priority, confidence, and evidence)
+- `appeal` (Object detailing possibility, deadline, and reasoning)
 
 ## 🤝 Contributing
 
-This project was built as an MVP, focusing on core functionality and end-to-end flow.
+This project is an MVP built for a hackathon. While currently focused on core end-to-end functionality, contributions that improve the UI, refine the AI prompts, or add robust error handling are welcome! 
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
